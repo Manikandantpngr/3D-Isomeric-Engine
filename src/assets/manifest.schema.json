@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://isomer.local/schemas/asset-manifest-1.0.schema.json",
+  "title": "Isomer 3D Engine Asset Manifest",
+  "type": "object",
+  "required": ["schemaVersion", "id", "title", "metadata", "units", "build", "groups", "materials", "nodes", "callouts", "lesson", "section"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "id": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "subtitle": { "type": "string" },
+    "revision": { "type": "string" },
+    "metadata": {
+      "type": "object",
+      "required": ["learningObjectives"],
+      "properties": {
+        "category": { "type": "string" },
+        "audience": { "type": "string" },
+        "durationMinutes": { "type": "number" },
+        "summary": { "type": "string" },
+        "learningObjectives": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "units": {
+      "type": "object",
+      "required": ["name", "scaleToMillimeters"],
+      "properties": {
+        "name": { "type": "string" },
+        "scaleToMillimeters": { "type": "number" }
+      }
+    },
+    "build": {
+      "type": "object",
+      "required": ["axis"],
+      "properties": {
+        "axis": { "$ref": "#/$defs/vec3" },
+        "origin": { "$ref": "#/$defs/vec3" },
+        "axisGap": { "type": "number" },
+        "radialSpread": { "type": "number" },
+        "hierarchyStep": { "type": "number" }
+      }
+    },
+    "groups": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "taName": { "type": "string" },
+          "color": { "type": "string" },
+          "icon": { "type": "string" }
+        }
+      }
+    },
+    "materials": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["color"],
+        "properties": {
+          "color": { "type": "string", "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$" },
+          "metalness": { "type": "number", "minimum": 0, "maximum": 1 },
+          "roughness": { "type": "number", "minimum": 0, "maximum": 1 },
+          "mapKind": { "type": "string", "enum": ["radialTracks", "brushed", "pcbTraces", "castGrain", "sectionHatch", "none"] }
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "system", "name", "summary", "builder", "material"],
+        "properties": {
+          "id": { "type": "string" },
+          "system": { "type": "string" },
+          "parentId": { "type": "string" },
+          "name": { "type": "string" },
+          "summary": { "type": "string" },
+          "builder": { "type": "string", "description": "Registered builder key such as hdd/platter or primitive/gear." },
+          "params": { "type": "object" },
+          "position": { "$ref": "#/$defs/vec3" },
+          "rotation": { "$ref": "#/$defs/vec3" },
+          "scale": { "$ref": "#/$defs/vec3" },
+          "material": { "type": "string" },
+          "shell": { "type": "boolean" },
+          "mechanismRole": { "type": "string", "enum": ["rotor", "actuator", "none"] },
+          "explode": {
+            "type": "object",
+            "properties": {
+              "axial": { "$ref": "#/$defs/vec3" },
+              "radial": { "$ref": "#/$defs/vec3" },
+              "hierarchical": { "$ref": "#/$defs/vec3" },
+              "rotation": { "$ref": "#/$defs/vec3" }
+            }
+          }
+        }
+      }
+    },
+    "callouts": {
+      "type": "array",
+      "description": "Can be empty to auto-derive HTML/SVG callouts from real geometry.",
+      "items": {
+        "type": "object",
+        "required": ["id", "targetId", "label", "anchor"],
+        "properties": {
+          "id": { "type": "string" },
+          "targetId": { "type": "string" },
+          "label": { "type": "string" },
+          "taLabel": { "type": "string" },
+          "anchor": { "$ref": "#/$defs/vec3" },
+          "side": { "type": "string", "enum": ["left", "right", "auto"] },
+          "priority": { "type": "number" },
+          "key": { "type": "boolean" }
+        }
+      }
+    },
+    "lesson": {
+      "type": "array",
+      "description": "Can be empty to synthesize a curriculum from groups and node metadata.",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "kicker", "narration", "fact", "durationSec", "view"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "kicker": { "type": "string" },
+          "narration": { "type": "string" },
+          "fact": { "type": "string" },
+          "durationSec": { "type": "number", "minimum": 2 }
+        }
+      }
+    },
+    "section": {
+      "type": "object",
+      "required": ["defaultAxis", "defaultPosition", "defaultScope", "ranges"],
+      "properties": {
+        "defaultAxis": { "type": "string", "enum": ["x", "y", "z", "diagonal"] },
+        "defaultPosition": { "type": "number" },
+        "defaultScope": { "type": "string", "enum": ["shell", "all"] },
+        "hidePartIds": { "type": "array", "items": { "type": "string" } },
+        "ranges": { "type": "object" }
+      }
+    }
+  },
+  "$defs": {
+    "vec3": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "type": "number" }
+    }
+  }
+}

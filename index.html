@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Isomer 3D LMS Engine — manifest-driven orthographic cutaway, exploded views, solid stencil sectioning and autonomous visual lessons." />
+    <title>Isomer 3D LMS Engine — Hard Disk Lab</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111d2e'/%3E%3Cpath d='M16 5l10 5.5v11L16 27l-10-5.5v-11z' fill='none' stroke='%23f4774b' stroke-width='2.2'/%3E%3Cpath d='M6 10.5l10 5.5 10-5.5M16 16v11' fill='none' stroke='%23f4774b' stroke-width='2'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="topbar">
+        <div class="brand-lockup" title="Isomer 3D LMS Engine v1.0.0">
+          <div class="brand-emblem" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 3.5 28 10v12l-12 6.5L4 22V10z" />
+              <path d="M4 10l12 6.5L28 10M16 16.5v12" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-word">ISOMER</span>
+            <span class="brand-sub">3D LMS ENGINE</span>
+          </div>
+        </div>
+
+        <div class="topbar-sep" aria-hidden="true"></div>
+
+        <button class="asset-crumb" id="open-manifest-crumb" type="button" title="Open Asset Manifest studio">
+          <span class="crumb-muted" data-i18n="crumbCategory">Mechanics</span>
+          <span class="crumb-slash">/</span>
+          <strong id="topbar-asset-title">Hard Disk Drive</strong>
+          <span class="rev-chip" id="topbar-revision">R3</span>
+          <span class="crumb-json" id="crumb-json-icon"></span>
+        </button>
+
+        <div class="topbar-spacer"></div>
+
+        <button class="budget-pill" id="budget-pill" type="button" title="Open performance budget and QA diagnostics">
+          <span class="live-dot"></span>
+          <strong id="hud-fps">60</strong><span class="budget-unit">FPS</span>
+          <span class="budget-sep"></span>
+          <span id="hud-vram">— MB</span><span class="budget-unit" data-i18n="texLabel">tex</span>
+        </button>
+
+        <div class="lang-switch" role="group" aria-label="Language / மொழி">
+          <button type="button" class="active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="ta" aria-pressed="false" lang="ta">தமிழ்</button>
+        </div>
+
+        <button class="ghost-on-dark hide-small" id="btn-top-import" type="button">
+          <span data-icon="upload"></span><span data-i18n="importShort">Import</span>
+        </button>
+
+        <button class="primary-lesson-btn" id="btn-top-lesson" type="button">
+          <span class="btn-icon-slot" id="top-lesson-icon"></span>
+          <span id="top-lesson-label" data-i18n="autoLesson">Auto Lesson</span>
+        </button>
+
+        <button class="icon-on-dark mobile-only-btn" id="btn-mobile-menu" type="button" title="Toggle side panels">
+          <span data-icon="sliders"></span>
+        </button>
+      </header>
+
+      <div class="workspace-grid">
+        <aside class="sidebar left-sidebar" id="left-sidebar" aria-label="Component structure">
+          <div class="asset-overview-card">
+            <div class="manifest-eyebrow-row">
+              <span class="eyebrow-mono" data-i18n="assetManifest">ASSET MANIFEST</span>
+              <span class="schema-pill"><span class="mini-check">✓</span> <span>v1.0</span></span>
+              <button type="button" class="tiny-icon-btn" id="btn-open-manifest-2" title="Open JSON manifest">
+                <span data-icon="fileJson" data-size="15"></span>
+              </button>
+            </div>
+            <h1 id="side-asset-title">Inside a Hard Disk Drive</h1>
+            <p id="side-asset-sub">3.5-inch magnetic storage · Cutaway lab</p>
+            <div class="asset-stat-strip">
+              <div><strong id="stat-layers">19</strong><span data-i18n="layersLabel">layers</span></div>
+              <div><strong id="stat-systems">5</strong><span data-i18n="systemsLabel">systems</span></div>
+              <div><strong id="stat-tris">—</strong><span data-i18n="trisLabel">tris</span></div>
+            </div>
+          </div>
+
+          <div class="tree-controls">
+            <label class="search-field" for="tree-search">
+              <span class="search-icon" data-icon="search" data-size="15"></span>
+              <input id="tree-search" type="search" autocomplete="off" placeholder="Filter components…" data-i18n-placeholder="searchPlaceholder" />
+              <kbd>/</kbd>
+            </label>
+            <div class="tree-subbar">
+              <span class="eyebrow-mono" data-i18n="structureLabel">STRUCTURE</span>
+              <button type="button" class="link-btn" id="btn-show-all" data-i18n="showAll">Show all</button>
+            </div>
+          </div>
+
+          <nav class="system-tree" id="system-tree" aria-label="Layers"></nav>
+
+          <div class="left-dock">
+            <div class="dock-label-row">
+              <span class="eyebrow-mono" data-i18n="explodeLogic">EXPLODE LOGIC</span>
+              <button type="button" class="help-dot" data-open-help type="button" aria-label="Help">?</button>
+            </div>
+            <div class="segmented-mode-row" role="group" aria-label="Explode algorithm">
+              <button type="button" class="exp-mode-btn active" data-exp-mode="hierarchical" title="Hierarchical explode">
+                <span data-icon="hierarchy" data-size="14"></span><span data-i18n="modeHierarchy">Hierarchy</span>
+              </button>
+              <button type="button" class="exp-mode-btn" data-exp-mode="axial" title="Axial explode">
+                <span data-icon="axial" data-size="14"></span><span data-i18n="modeAxial">Axial</span>
+              </button>
+              <button type="button" class="exp-mode-btn" data-exp-mode="radial" title="Radial explode">
+                <span data-icon="radial" data-size="14"></span><span data-i18n="modeRadial">Radial</span>
+              </button>
+            </div>
+
+            <div class="mechanism-card" id="mechanism-card">
+              <div class="mech-card-top">
+                <div class="mech-disc-icon" id="mech-disc-icon"><span class="mech-hub-dot"></span></div>
+                <div class="mech-texts">
+                  <strong data-i18n="mechTitle">Spindle mechanism</strong>
+                  <span id="mech-subtext" data-i18n="mechIdle">Stopped · heads on ramp</span>
+                </div>
+              </div>
+              <div class="mech-bottom-row">
+                <span class="rpm-readout" id="mech-rpm">0 RPM</span>
+                <button type="button" class="mech-run-btn" id="btn-mechanism-run">
+                  <span class="btn-icon-slot" id="mech-run-icon"></span>
+                  <span id="mech-run-label">Simulate</span>
+                </button>
+              </div>
+              <div class="mech-meter"><div id="mech-meter-fill"></div></div>
+            </div>
+            <p class="viewport-hint" data-i18n="viewportHint">Drag orbit · Scroll zoom · Shift-click multi-select</p>
+          </div>
+        </aside>
+
+        <main class="stage" id="stage" aria-label="3D viewport">
+          <div id="engine-mount" class="engine-mount"></div>
+
+          <div class="stage-ortho-badge" id="ortho-badge">
+            <div class="ortho-badge-top">
+              <span class="ortho-emblem">◇</span>
+              <strong id="ortho-label" data-i18n="trueIso">True Isometric</strong>
+            </div>
+            <code id="ortho-angles">45.00° · 35.264°</code>
+          </div>
+
+          <div class="macro-switch" role="group" aria-label="Macro presets">
+            <button type="button" data-macro="assembled" title="Assembled (1)">
+              <span data-icon="cube" data-size="15"></span><span data-i18n="macroAssembled">Assembled</span>
+            </button>
+            <button type="button" data-macro="cutaway" class="active" title="Cutaway (2)">
+              <span data-icon="cut" data-size="15"></span><span data-i18n="macroCutaway">Cutaway</span>
+            </button>
+            <button type="button" data-macro="exploded" title="Exploded (3)">
+              <span data-icon="explode" data-size="15"></span><span data-i18n="macroExploded">Exploded</span>
+            </button>
+            <button type="button" data-macro="radial" title="Radial (4)">
+              <span data-icon="radial" data-size="15"></span><span data-i18n="macroRadial">Radial</span>
+            </button>
+          </div>
+
+          <div class="stage-tools" role="toolbar" aria-label="Viewport tools">
+            <button type="button" class="tool-btn active" id="btn-labels-menu" title="Labels menu (L)" aria-expanded="false">
+              <span data-icon="tag" data-size="16"></span>
+            </button>
+            <button type="button" class="tool-btn" id="btn-auto-orbit" title="Slow turntable orbit">
+              <span data-icon="orbit" data-size="16"></span>
+            </button>
+            <button type="button" class="tool-btn active-soft" id="btn-grid-toggle" title="Toggle reference grid">
+              <span data-icon="grid" data-size="16"></span>
+            </button>
+            <button type="button" class="tool-btn" id="btn-export-plate" title="Export text-free 3D plate PNG">
+              <span data-icon="camera" data-size="16"></span>
+            </button>
+            <button type="button" class="tool-btn" id="btn-fit-all" title="Fit visible layers">
+              <span data-icon="maximize" data-size="16"></span>
+            </button>
+          </div>
+
+          <div class="labels-popover floating-card" id="labels-popover" hidden>
+            <div class="popover-title" data-i18n="calloutPins">Callout pins</div>
+            <button type="button" class="menu-option active" data-label-mode="key">
+              <span class="menu-dot"></span><span data-i18n="labelsKey">Key labels only</span>
+            </button>
+            <button type="button" class="menu-option" data-label-mode="all">
+              <span class="menu-dot"></span><span data-i18n="labelsAll">All labels</span>
+            </button>
+            <button type="button" class="menu-option" data-label-mode="off">
+              <span class="menu-dot"></span><span data-i18n="labelsOff">Hide labels</span>
+            </button>
+            <div class="menu-divider"></div>
+            <button type="button" class="menu-action-line" id="btn-auto-curate-labels">
+              <span data-icon="sparkles" data-size="14"></span>
+              <span data-i18n="autoCurateLabels">Auto-curate from geometry</span>
+            </button>
+          </div>
+
+          <div class="isolation-banner" id="isolation-banner" hidden>
+            <span data-icon="isolate" data-size="14"></span>
+            <span id="isolation-text">Isolating components</span>
+            <button type="button" id="btn-exit-isolation" aria-label="Clear isolation">×</button>
+          </div>
+
+          <div class="lesson-float-pill" id="lesson-float-pill" hidden>
+            <span class="lesson-pulse-dot"></span>
+            <button type="button" id="btn-jump-lesson-panel"><span id="lesson-float-title">Auto Lesson</span></button>
+            <button type="button" class="float-mini-btn" id="btn-float-lesson-toggle"></button>
+          </div>
+
+          <div class="part-tooltip" id="part-tooltip" hidden></div>
+
+          <div class="control-dock" aria-label="Explode and cutaway controls">
+            <div class="dock-row explode-row">
+              <div class="control-title-block">
+                <span class="control-icon" data-icon="explode" data-size="15"></span>
+                <span data-i18n="explodeWord">Explode</span>
+                <strong id="explode-percent">0%</strong>
+              </div>
+              <input type="range" id="explode-slider" min="0" max="100" value="0" aria-label="Explode amount" />
+              <button type="button" class="dock-small-btn" id="btn-dock-fit" title="Auto-fit camera to visible layers">
+                <span data-icon="focus" data-size="14"></span><span data-i18n="fitShort">Fit</span>
+              </button>
+            </div>
+            <div class="dock-divider"></div>
+            <div class="dock-row section-row">
+              <button type="button" class="section-power-btn active" id="btn-section-power" title="Toggle cutaway">
+                <span class="power-indicator"></span><span data-i18n="sectionWord">Section</span>
+              </button>
+              <div class="axis-chip-group" role="group" aria-label="Section axis">
+                <button type="button" class="axis-chip active" data-axis="x">X</button>
+                <button type="button" class="axis-chip" data-axis="y">Y</button>
+                <button type="button" class="axis-chip" data-axis="z">Z</button>
+                <button type="button" class="axis-chip" data-axis="diagonal" title="Oblique 45° plane">45°</button>
+              </div>
+              <input type="range" id="section-slider" min="0" max="1000" value="500" aria-label="Section plane position" />
+              <code class="section-mm" id="section-mm">0 mm</code>
+              <button type="button" class="dock-icon-btn" id="btn-section-flip" title="Flip section direction">
+                <span data-icon="flip" data-size="14"></span>
+              </button>
+              <button type="button" class="scope-chip" id="btn-section-scope" title="Toggle full cut vs casing-only cut">
+                <span id="section-scope-label">Full</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="camera-presets-bar" aria-label="Orthographic camera presets">
+            <span class="cam-presets-label" data-i18n="viewWord">VIEW</span>
+            <button type="button" data-cam-preset="isometric" class="active">Iso</button>
+            <button type="button" data-cam-preset="top">Top</button>
+            <button type="button" data-cam-preset="front">Front</button>
+            <button type="button" data-cam-preset="right">Right</button>
+          </div>
+        </main>
+
+        <aside class="sidebar right-sidebar" id="right-sidebar" aria-label="Inspector and lessons">
+          <div class="right-tabs" role="tablist" aria-label="Side panel views">
+            <button type="button" role="tab" aria-selected="true" class="active" data-right-tab="inspect">
+              <span data-i18n="tabInspect">Inspect</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-right-tab="lesson">
+              <span data-i18n="tabLesson">Lesson</span><span class="tab-count" id="lesson-count-badge">8</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-right-tab="qa">
+              <span data-i18n="tabQa">Engine QA</span><span class="qa-status-dot"></span>
+            </button>
+          </div>
+
+          <div class="right-panels">
+            <div id="tab-inspect" class="tab-panel active" role="tabpanel"></div>
+            <div id="tab-lesson" class="tab-panel" role="tabpanel" hidden></div>
+            <div id="tab-qa" class="tab-panel" role="tabpanel" hidden></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="mobile-backdrop" id="mobile-backdrop" hidden></div>
+
+      <div class="modal-backdrop" id="manifest-modal" hidden role="dialog" aria-modal="true" aria-labelledby="manifest-modal-title">
+        <div class="modal-card manifest-modal-card">
+          <div class="modal-header">
+            <div>
+              <span class="eyebrow-mono dark-eyebrow" data-i18n="assetAsData">ASSET-AS-DATA</span>
+              <h2 id="manifest-modal-title" data-i18n="manifestStudio">Asset Manifest Studio</h2>
+            </div>
+            <button type="button" class="close-modal-btn" data-close-modal="manifest-modal" aria-label="Close">
+              <span data-icon="x" data-size="18"></span>
+            </button>
+          </div>
+          <div class="modal-tabs">
+            <button type="button" class="active" data-manifest-tab="overview" data-i18n="mTabOverview">Overview &amp; Autonomy</button>
+            <button type="button" data-manifest-tab="json">Manifest JSON</button>
+            <button type="button" data-manifest-tab="schema">JSON Schema</button>
+          </div>
+          <div class="modal-body">
+            <div id="manifest-pane-overview" class="manifest-pane"></div>
+            <div id="manifest-pane-json" class="manifest-pane" hidden>
+              <div class="code-toolbar">
+                <span id="json-line-count">JSON</span>
+                <button type="button" class="secondary-btn small-btn" id="btn-copy-manifest"><span data-icon="copy" data-size="13"></span><span data-i18n="copyJson">Copy JSON</span></button>
+              </div>
+              <pre class="json-code-view" id="manifest-json-pre"><code></code></pre>
+            </div>
+            <div id="manifest-pane-schema" class="manifest-pane" hidden>
+              <div class="code-toolbar"><span>Draft 2020-12 · isomer-manifest 1.0</span></div>
+              <pre class="json-code-view" id="manifest-schema-pre"><code></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-backdrop" id="help-modal" hidden role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+        <div class="modal-card help-modal-card">
+          <div class="modal-header">
+            <div>
+              <span class="eyebrow-mono dark-eyebrow">ACCESSIBLE BY DESIGN</span>
+              <h2 id="help-modal-title" data-i18n="shortcutsTitle">Controls &amp; shortcuts</h2>
+            </div>
+            <button type="button" class="close-modal-btn" data-close-modal="help-modal" aria-label="Close">
+              <span data-icon="x" data-size="18"></span>
+            </button>
+          </div>
+          <div class="help-grid">
+            <div><kbd>1</kbd>–<kbd>4</kbd><span>Assembled / Cutaway / Exploded / Radial</span></div>
+            <div><kbd>Space</kbd><span>Start or pause Auto Lesson</span></div>
+            <div><kbd>L</kbd><span>Cycle label pins: Key → All → Off</span></div>
+            <div><kbd>S</kbd><span>Simulate spindle spin-up / stop</span></div>
+            <div><kbd>C</kbd><span>Toggle stencil-capped cutaway</span></div>
+            <div><kbd>F</kbd><span>Fit camera to selected layer(s)</span></div>
+            <div><kbd>↑ ↓ ← →</kbd><span>Orbit orthographic camera (Shift = faster)</span></div>
+            <div><kbd>+ / −</kbd><span>Zoom orthographic view without distortion</span></div>
+            <div><kbd>R</kbd><span>Snap to True Isometric (45°, 35.264°)</span></div>
+            <div><kbd>Esc</kbd><span>Clear selection and isolation</span></div>
+          </div>
+          <p class="help-footnote">3D renders are text-free. All callouts are projected HTML/SVG buttons with leader lines and occlusion awareness.</p>
+        </div>
+      </div>
+
+      <input type="file" id="manifest-file-input" accept=".json,.glb,.gltf,.obj,application/json" hidden />
+      <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

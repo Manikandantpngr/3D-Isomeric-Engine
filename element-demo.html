@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>&lt;isomer-viewer&gt; custom element demo</title>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #eeede8; color: #1d2b3d; }
+      header { padding: 14px 20px; background: #14253b; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+      header h1 { font-size: 17px; margin: 0; font-weight: 600; }
+      header code { color: #ffad8c; font-size: 13px; }
+      .toolbar { padding: 10px 20px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+      .toolbar button { border: 1px solid #d5d4cc; background: #fff; border-radius: 8px; padding: 7px 12px; font-size: 12px; font-weight: 600; cursor: pointer; color: #223147; }
+      .toolbar button:hover { border-color: #ef774e; }
+      main { height: calc(100vh - 135px); min-height: 440px; padding: 0 20px 16px; }
+      isomer-viewer { height: 100%; min-height: 420px; box-shadow: 0 12px 32px rgba(20, 35, 60, 0.08); }
+      #demo-log { font-size: 12px; color: #4a586b; padding: 4px 20px 8px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1><code>&lt;isomer-viewer&gt;</code> — embeddable Asset Manifest viewer</h1>
+      <span>Reusable in any vanilla HTML page · clean disposal on disconnect</span>
+    </header>
+    <div class="toolbar">
+      <button data-macro="assembled">Assembled</button>
+      <button data-macro="cutaway">Cutaway</button>
+      <button data-macro="exploded">Exploded</button>
+      <button data-macro="radial">Radial</button>
+      <button id="demo-lang">தமிழ்</button>
+      <button id="demo-toggle-mount">Detach &amp; Re-attach element</button>
+    </div>
+    <main>
+      <isomer-viewer id="demo-viewer" lang="en"></isomer-viewer>
+    </main>
+    <div id="demo-log">Waiting for manifest…</div>
+    <div id="demo-status" data-connected="false" data-ready-count="0" style="display:none"></div>
+    <script type="module">
+      import './src/elements/isomer-viewer.ts';
+      import { hddManifest } from './src/assets/hddManifest.ts';
+      import { gearboxManifest } from './src/assets/gearboxSample.ts';
+
+      const viewer = document.getElementById('demo-viewer');
+      const host = viewer.parentNode;
+      const log = document.getElementById('demo-log');
+      viewer.manifest = hddManifest;
+
+      const status = document.getElementById('demo-status');
+      status.dataset.connected = 'true';
+      viewer.addEventListener('isomer-ready', (e) => {
+        status.dataset.readyCount = String(Number(status.dataset.readyCount || 0) + 1);
+        status.dataset.connected = String(Boolean(viewer.engine));
+        status.dataset.hasEngine = String(Boolean(viewer.engine));
+        status.dataset.macro = viewer.engine?.getExplodeState?.().macro || '';
+        status.dataset.lang = viewer.getAttribute('lang') || 'en';
+        log.textContent = `Loaded manifest: ${e.detail.manifest.id} · ${e.detail.manifest.nodes.length} layers · ${e.detail.manifest.callouts.length} callouts`;
+      });
+      document.querySelectorAll('[data-macro]').forEach((b) => {
+        b.addEventListener('click', () => { viewer.setMacro(b.dataset.macro); status.dataset.macro = b.dataset.macro; });
+      });
+      let ta = false;
+      document.getElementById('demo-lang').addEventListener('click', () => {
+        ta = !ta;
+        document.documentElement.lang = ta ? 'ta' : 'en';
+        viewer.setLanguage(ta ? 'ta' : 'en');
+        status.dataset.lang = ta ? 'ta' : 'en';
+      });
+      document.getElementById('demo-toggle-mount').addEventListener('click', () => {
+        if (!viewer.isConnected) {
+          host.appendChild(viewer);
+          log.textContent = 'Re-connected — fresh WebGL context ready, previous disposed cleanly.';
+        } else {
+          viewer.remove();
+          status.dataset.connected = 'false';
+          status.dataset.hasEngine = String(Boolean(viewer.engine));
+          log.textContent = 'Detached cleanly (disconnectedCallback disposed WebGL & listeners). Click again to re-attach.';
+        }
+      });
+      window.__demoViewer = viewer;
+      window.__hddManifest = hddManifest;
+      window.__gearboxManifest = gearboxManifest;
+    </script>
+  </body>
+</html>
